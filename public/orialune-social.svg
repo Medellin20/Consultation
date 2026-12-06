@@ -7,5 +7,5 @@
   <circle cx="600" cy="160" r="11" fill="#E8C88D"/>
   <text x="600" y="325" text-anchor="middle" fill="#EEF7F5" font-family="Georgia,serif" font-size="76">Consultation Orialune</text>
   <path d="M530 370h140" stroke="#E8C88D" stroke-width="2"/>
-  <text x="600" y="435" text-anchor="middle" fill="#EEF7F5" font-family="Arial,sans-serif" font-size="32">Un espace pour éclairer votre chemin</text>
+  <text x="600" y="435" text-anchor="middle" fill="#EEF7F5" font-family="Arial,sans-serif" font-size="32">Un espacio para iluminar tu camino</text>
 </svg>

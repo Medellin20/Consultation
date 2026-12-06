@@ -2,7 +2,7 @@ export const bookingDurations = [15, 30, 60] as const;
 export const bookingTimezone = 'Africa/Porto-Novo';
 export interface BookingSlot { start: string; duration: number }
 export interface BookingDay { date: string; slots: BookingSlot[] }
-export const formatBooking = (slot: BookingSlot) => `${new Date(slot.start).toLocaleString('fr-FR', { timeZone: bookingTimezone, dateStyle: 'long', timeStyle: 'short' })} · ${slot.duration} min`;
+export const formatBooking = (slot: BookingSlot) => `${new Date(slot.start).toLocaleString('es-ES', { timeZone: bookingTimezone, dateStyle: 'long', timeStyle: 'short' })} · ${slot.duration} min`;
 
 export interface BookingSchedule { start: string; end: string; duration: number; enabled: boolean }
 export const defaultSchedule: BookingSchedule = { start: '09:00', end: '17:00', duration: 30, enabled: true };
@@ -35,7 +35,7 @@ export function preferredSlot(answers: Record<string, string>): BookingSlot | nu
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return null;
   const start = Date.parse(`${date}T${time}:00+01:00`);
   if (!Number.isFinite(start) || new Date(start + 3600000).toISOString().slice(0, 10) !== date) return null;
-  const match = (answers.preferredDuration ?? '').trim().match(/^(\d{1,4})(?:\s*(?:min|minutes?))?$/i);
+  const match = (answers.preferredDuration ?? '').trim().match(/^(\d{1,4})(?:\s*(?:min|minutos?|minutes?))?$/i);
   const duration = match ? Number(match[1]) : 1;
   return { start: new Date(start).toISOString(), duration: duration > 0 ? duration : 1 };
 }

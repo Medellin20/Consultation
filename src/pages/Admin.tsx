@@ -1,3 +1,4 @@
+import { answerInSpanish } from '../spanish';
 import { brand } from '../brand';
 import { formatBooking } from '../booking-data';
 import { useEffect, useState, type FormEvent } from 'react';
@@ -10,9 +11,10 @@ import { commonQuestions, serviceQuestions, closingQuestions, reservationQuestio
 
 const inputClass = 'w-full rounded-lg border border-gold/30 bg-midnight p-3 text-lavender focus:outline-none focus:ring-2 focus:ring-gold';
 const buttonClass = 'inline-flex items-center justify-center gap-2 rounded-lg bg-orchid px-5 py-3 font-semibold hover:bg-royal disabled:opacity-50';
-const profileLabels: Record<keyof VoyantProfile, string> = { name: 'Nom de la voyante', description: 'Présentation', email: 'E-mail de contact', hours: 'Horaires' };
+const profileLabels: Record<keyof VoyantProfile, string> = { name: 'Nombre de la vidente', description: 'Presentación', email: 'Correo electrónico de contacto', hours: 'Horarios' };
 const serviceName = (id: string) => services.find(service => service.id === id)?.title ?? id;
-const date = (value: string) => new Date(value).toLocaleString('fr-FR');
+const languageNames = new Intl.DisplayNames('es', { type: 'language' });
+const date = (value: string) => new Date(value).toLocaleString('es-ES');
 
 export function Admin() {
   const { setProfile } = useProfile();
@@ -38,7 +40,7 @@ export function Admin() {
         const [records, contact, messages] = await Promise.all([api<ConsultationRecord[]>('/admin/consultations'), api<VoyantProfile>('/profile'), api<FeedbackRecord[]>('/admin/feedback')]);
         if (active) { setEntries(records); setFeedback(messages); setProfileDraft(contact); setAuthenticated(true); }
       } catch (caught) {
-        if (active && (!(caught instanceof ApiError) || caught.status !== 401)) setError(caught instanceof Error ? caught.message : 'Chargement impossible.');
+        if (active && (!(caught instanceof ApiError) || caught.status !== 401)) setError(caught instanceof Error ? caught.message : 'No se pudieron cargar los datos.');
       } finally { if (active) setChecking(false); }
     })();
     return () => { active = false; };
@@ -46,7 +48,7 @@ export function Admin() {
 
   function report(caught: unknown) {
     if (caught instanceof ApiError && caught.status === 401) { setAuthenticated(false); setEntries([]); setFeedback([]); setSelected(null); }
-    setError(caught instanceof Error ? caught.message : 'Une erreur est survenue.');
+    setError(caught instanceof Error ? caught.message : 'Se produjo un error.');
   }
   async function login(event: FormEvent) {
     event.preventDefault(); setBusy(true); setError('');
@@ -77,47 +79,46 @@ export function Admin() {
     event.preventDefault(); setBusy(true); setError(''); setNotice('');
     try {
       const updated = await api<VoyantProfile>('/admin/profile', { method: 'PUT', body: JSON.stringify(profileDraft) });
-      setProfileDraft(updated); setProfile(updated); setNotice('Coordonnées enregistrées et mises à jour sur le site.');
+      setProfileDraft(updated); setProfile(updated); setNotice('Los datos de contacto se guardaron y se actualizaron en el sitio.');
     } catch (caught) { report(caught); }
     finally { setBusy(false); }
   }
   const filtered = entries.filter(entry => `${entry.answers.lastName} ${entry.answers.firstName} ${entry.answers.email} ${serviceName(entry.serviceId)}`.toLocaleLowerCase().includes(search.toLocaleLowerCase()));
   const current = entries.find(entry => entry.id === selected);
-  const labels = current ? Object.fromEntries([
-    ['lastName', 'Nom'], ['firstName', 'Prénom'], ['age', 'Âge'], ['email', 'E-mail'],
-    ...[...reservationQuestions, ...commonQuestions, ...(serviceQuestions[current.serviceId] ?? []), ...closingQuestions].map(question => [question.id, question.label]),
-  ]) : {};
+  const questions = current ? [...reservationQuestions, ...commonQuestions, ...(serviceQuestions[current.serviceId] ?? []), ...closingQuestions] : [];
+  const fields = new Map(questions.map(question => [question.id, question]));
+  const identityLabels: Record<string, string> = { lastName: 'Apellidos', firstName: 'Nombre', age: 'Edad', email: 'Correo electrónico' };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-midnight to-royal px-4 py-10 text-lavender">
       <div className="max-w-6xl mx-auto">
         <header className="flex flex-wrap justify-between items-center gap-4 mb-8">
-          <h1 className="text-3xl font-bold text-gold">Administration {brand.name}</h1>
-          {authenticated && <button onClick={() => void logout()} disabled={busy} className={buttonClass}><LogOut className="w-4 h-4" aria-hidden="true" />Se déconnecter</button>}
+          <h1 className="text-3xl font-bold text-gold">Administración de {brand.name}</h1>
+          {authenticated && <button onClick={() => void logout()} disabled={busy} className={buttonClass}><LogOut className="w-4 h-4" aria-hidden="true" />Cerrar sesión</button>}
         </header>
         {error && <p role="alert" className="border border-gold/50 rounded-xl p-4 mb-6">{error}</p>}
         {notice && <p role="status" className="border border-gold/30 rounded-xl p-4 mb-6">{notice}</p>}
-        {checking ? <p role="status">Chargement...</p> : !authenticated ? (
+        {checking ? <p role="status">Cargando…</p> : !authenticated ? (
           <form onSubmit={login} className="max-w-md mx-auto bg-royal/40 border border-gold/30 rounded-2xl p-6 sm:p-8 space-y-5">
             <Lock className="text-gold w-10 h-10" aria-hidden="true" />
-            <h2 className="text-2xl text-gold font-semibold">Connexion administrateur</h2>
-            <label htmlFor="admin-password" className="block">Mot de passe</label>
+            <h2 className="text-2xl text-gold font-semibold">Acceso de administración</h2>
+            <label htmlFor="admin-password" className="block">Contraseña</label>
             <input id="admin-password" type="password" autoComplete="current-password" maxLength={256} required value={password} onChange={event => setPassword(event.target.value)} className={inputClass} />
-            <button disabled={busy} className={`${buttonClass} w-full`}>{busy ? 'Connexion...' : 'Se connecter'}</button>
+            <button disabled={busy} className={`${buttonClass} w-full`}>{busy ? 'Iniciando sesión…' : 'Iniciar sesión'}</button>
           </form>
         ) : (
           <>
-            <nav aria-label="Sections de l’administration" className="flex flex-wrap gap-3 mb-8">
-              <button onClick={() => { setTab('requests'); setNotice(''); }} aria-pressed={tab === 'requests'} className={`${buttonClass} ${tab === 'requests' ? 'ring-1 ring-gold' : ''}`}><Inbox className="w-4 h-4" aria-hidden="true" />Demandes ({entries.length})</button>
-              <button onClick={() => { setTab('profile'); setNotice(''); }} aria-pressed={tab === 'profile'} className={`${buttonClass} ${tab === 'profile' ? 'ring-1 ring-gold' : ''}`}>Coordonnées de la voyante</button>
-              <button onClick={() => { setTab('feedback'); setNotice(''); }} aria-pressed={tab === 'feedback'} className={`${buttonClass} ${tab === 'feedback' ? 'ring-1 ring-gold' : ''}`}>Avis et suggestions ({feedback.length})</button>
+            <nav aria-label="Secciones de administración" className="flex flex-wrap gap-3 mb-8">
+              <button onClick={() => { setTab('requests'); setNotice(''); }} aria-pressed={tab === 'requests'} className={`${buttonClass} ${tab === 'requests' ? 'ring-1 ring-gold' : ''}`}><Inbox className="w-4 h-4" aria-hidden="true" />Solicitudes ({entries.length})</button>
+              <button onClick={() => { setTab('profile'); setNotice(''); }} aria-pressed={tab === 'profile'} className={`${buttonClass} ${tab === 'profile' ? 'ring-1 ring-gold' : ''}`}>Datos de contacto de la vidente</button>
+              <button onClick={() => { setTab('feedback'); setNotice(''); }} aria-pressed={tab === 'feedback'} className={`${buttonClass} ${tab === 'feedback' ? 'ring-1 ring-gold' : ''}`}>Opiniones y sugerencias ({feedback.length})</button>
             </nav>
             {tab === 'feedback' ? (
-              <section aria-label="Avis et suggestions" className="space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-2xl text-gold font-semibold">Avis et suggestions</h2><button onClick={() => void refresh()} disabled={busy} className={buttonClass}><RefreshCw className="w-4 h-4" aria-hidden="true" />Actualiser</button></div>
-                {!feedback.length && <p>Aucun message pour le moment.</p>}
+              <section aria-label="Opiniones y sugerencias" className="space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-2xl text-gold font-semibold">Opiniones y sugerencias</h2><button onClick={() => void refresh()} disabled={busy} className={buttonClass}><RefreshCw className="w-4 h-4" aria-hidden="true" />Actualizar</button></div>
+                {!feedback.length && <p>Todavía no hay mensajes.</p>}
                 {feedback.map(item => <article key={item.id} className="border border-gold/30 rounded-xl p-5 space-y-3">
-                  <p className="text-gold font-semibold break-words">{item.name} · {item.kind === 'review' ? 'Avis' : 'Suggestion'}{item.rating !== null ? ` · ${item.rating} / 5` : ''}</p>
+                  <p className="text-gold font-semibold break-words">{item.name} · {item.kind === 'review' ? 'Opinión' : 'Sugerencia'}{item.rating !== null ? ` · ${item.rating} / 5` : ''}</p>
                   <time dateTime={item.createdAt} className="block text-sm">{date(item.createdAt)}</time>
                   {item.email && <a href={`mailto:${item.email}`} className="block break-all underline">{item.email}</a>}
                   <p className="whitespace-pre-wrap break-words">{item.message}</p>
@@ -125,31 +126,31 @@ export function Admin() {
               </section>
             ) : tab === 'profile' ? (
               <form onSubmit={saveProfile} className="max-w-2xl border border-gold/30 rounded-2xl p-5 sm:p-8 space-y-5">
-                <h2 className="text-2xl font-semibold text-gold">Une voyante, tous les services</h2>
-                <p className="text-sm">L’adresse e-mail et les autres informations du profil s’affichent sur la page contact et dans le pied de page.</p>
+                <h2 className="text-2xl font-semibold text-gold">Una vidente para todos los servicios</h2>
+                <p className="text-sm">El correo electrónico y los demás datos del perfil aparecen en la página de contacto y en el pie de página.</p>
                 {(Object.keys(profileLabels) as (keyof VoyantProfile)[]).map(key => (
                   <div key={key}>
                     <label htmlFor={`profile-${key}`} className="block mb-2">{profileLabels[key]}{key === 'name' ? ' *' : ''}</label>
-                    {key === 'description' ? <textarea id={`profile-${key}`} maxLength={1000} rows={4} value={profileDraft[key]} onChange={event => setProfileDraft({ ...profileDraft, [key]: event.target.value })} className={inputClass} /> :
+                    {key === 'description' ? <textarea id={`profile-${key}`} maxLength={1000} lang="es" rows={4} value={profileDraft[key]} onChange={event => setProfileDraft({ ...profileDraft, [key]: event.target.value })} className={inputClass} /> :
                       <input id={`profile-${key}`} required={key === 'name'} type={key === 'email' ? 'email' : 'text'} maxLength={254} value={profileDraft[key]} onChange={event => setProfileDraft({ ...profileDraft, [key]: event.target.value })} className={inputClass} />}
                   </div>
                 ))}
-                <button disabled={busy} className={buttonClass}><Save className="w-4 h-4" aria-hidden="true" />{busy ? 'Enregistrement...' : 'Enregistrer les coordonnées'}</button>
+                <button disabled={busy} className={buttonClass}><Save className="w-4 h-4" aria-hidden="true" />{busy ? 'Guardando…' : 'Guardar datos de contacto'}</button>
               </form>
             ) : (
               <>
                 <div className="flex flex-wrap gap-3 mb-6">
-                  <label className="flex-1 min-w-0"><span className="sr-only">Rechercher une demande</span><input type="search" placeholder="Rechercher par nom, e-mail ou service" value={search} onChange={event => { setSearch(event.target.value); setVisibleCount(20); }} className={inputClass} /></label>
-                  <button onClick={() => void refresh()} disabled={busy} className={buttonClass}><RefreshCw className="w-4 h-4" aria-hidden="true" />Actualiser</button>
+                  <label className="flex-1 min-w-0"><span className="sr-only">Buscar una solicitud</span><input type="search" placeholder="Buscar por nombre, correo electrónico o servicio" value={search} onChange={event => { setSearch(event.target.value); setVisibleCount(20); }} className={inputClass} /></label>
+                  <button onClick={() => void refresh()} disabled={busy} className={buttonClass}><RefreshCw className="w-4 h-4" aria-hidden="true" />Actualizar</button>
                 </div>
                 <div className="grid lg:grid-cols-2 gap-6">
-                  <section aria-label="Demandes reçues" className="space-y-3">
-                    {!filtered.length && <p className="p-6 border border-gold/20 rounded-xl">{entries.length ? 'Aucun résultat pour cette recherche.' : 'Aucune demande pour le moment.'}</p>}
+                  <section aria-label="Solicitudes recibidas" className="space-y-3">
+                    {!filtered.length && <p className="p-6 border border-gold/20 rounded-xl">{entries.length ? 'No se encontraron resultados.' : 'Todavía no hay solicitudes.'}</p>}
                     {filtered.slice(0, visibleCount).map(entry => <button key={entry.id} onClick={() => setSelected(entry.id)} aria-pressed={entry.id === selected} className={`w-full text-start border rounded-xl p-5 hover:bg-royal/70 ${selected === entry.id ? 'border-gold bg-royal/50' : 'border-gold/20'}`}><span className="block font-semibold text-gold break-words">{entry.answers.firstName} {entry.answers.lastName}</span><span className="block my-1">{serviceName(entry.serviceId)}</span><span className="block text-sm break-all">{entry.answers.email}</span>{entry.booking && <span className="block text-gold mt-2">{formatBooking(entry.booking)}</span>}<time dateTime={entry.createdAt} className="block text-sm mt-2">{date(entry.createdAt)}</time></button>)}
-                    {filtered.length > visibleCount && <button onClick={() => setVisibleCount(count => count + 20)} className={buttonClass}>Afficher plus</button>}
+                    {filtered.length > visibleCount && <button onClick={() => setVisibleCount(count => count + 20)} className={buttonClass}>Mostrar más</button>}
                   </section>
-                  <section aria-label="Détail de la demande" className="min-w-0 rounded-2xl border border-gold/30 p-5 sm:p-8 self-start">
-                    {current ? <><h2 className="text-2xl font-semibold text-gold mb-2">{serviceName(current.serviceId)}</h2><p className="text-sm mb-6">Reçue le {date(current.createdAt)} · Langue : {current.language.toUpperCase()}</p>{current.booking && <p className="mb-6 text-gold">Réservation : {formatBooking(current.booking)}</p>}<dl className="space-y-5">{Object.entries(current.answers).filter(([, value]) => value).map(([key, value]) => <div key={key}><dt className="text-gold font-semibold mb-1">{labels[key] ?? key}</dt><dd className="whitespace-pre-wrap break-words">{value}</dd></div>)}</dl></> : <p>Sélectionnez une demande pour consulter toutes les réponses.</p>}
+                  <section aria-label="Detalles de la solicitud" className="min-w-0 rounded-2xl border border-gold/30 p-5 sm:p-8 self-start">
+                    {current ? <><h2 className="text-2xl font-semibold text-gold mb-2">{serviceName(current.serviceId)}</h2><p className="text-sm mb-6">Recibida el {date(current.createdAt)} · Idioma: {/^[a-z]{2}$/i.test(current.language) ? languageNames.of(current.language) : current.language}</p>{current.booking && <p className="mb-6 text-gold">Reserva: {formatBooking(current.booking)}</p>}<dl className="space-y-5">{Object.entries(current.answers).filter(([, value]) => value).map(([key, value]) => <div key={key}><dt className="text-gold font-semibold mb-1">{fields.get(key)?.label ?? identityLabels[key] ?? key}</dt><dd className="whitespace-pre-wrap break-words">{answerInSpanish(value, fields.get(key)?.options)}</dd></div>)}</dl></> : <p>Selecciona una solicitud para ver todas las respuestas.</p>}
                   </section>
                 </div>
               </>

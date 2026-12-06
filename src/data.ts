@@ -10,215 +10,215 @@ export const testimonials: Testimonial[] = [
   {
     "id": "1",
     "author_name": "Sophie M.",
-    "location": "Paris, France",
-    "service": "Voyance sentimentale",
-    "content": "Je traversais une période compliquée avec mon compagnon. La consultation m'a aidée à comprendre certains blocages dans notre relation. J'ai pu aborder une discussion que je repoussais depuis des semaines."
+    "location": "París, Francia",
+    "service": "Videncia amorosa",
+    "content": "Atravesaba un momento difícil con mi pareja. La consulta me ayudó a entender algunos bloqueos en nuestra relación. Pude iniciar una conversación que llevaba semanas posponiendo."
   },
   {
     "id": "2",
     "author_name": "Nathalie B.",
-    "location": "Lyon, France",
-    "service": "Tarot amoureux",
-    "content": "J'avais beaucoup d'interrogations après une rupture. Le tirage de tarot m'a permis de prendre du recul et de mieux réfléchir à ce que je souhaitais vraiment pour ma vie sentimentale."
+    "location": "Lyon, Francia",
+    "service": "Tarot del amor",
+    "content": "Tenía muchas preguntas después de una ruptura. La tirada de tarot me permitió tomar distancia y pensar mejor en lo que realmente quería para mi vida amorosa."
   },
   {
     "id": "3",
     "author_name": "Marc D.",
-    "location": "Bruxelles, Belgique",
-    "service": "Avenir professionnel",
-    "content": "J'hésitais à accepter un nouveau poste dans une autre ville. La séance m'a permis de poser les bonnes questions et de clarifier mes priorités avant de prendre ma décision."
+    "location": "Bruselas, Bélgica",
+    "service": "Futuro profesional",
+    "content": "Dudaba si aceptar un puesto nuevo en otra ciudad. La sesión me permitió hacerme las preguntas adecuadas y aclarar mis prioridades antes de decidir."
   },
   {
     "id": "4",
     "author_name": "Isabelle R.",
-    "location": "Bordeaux, France",
-    "service": "Étude du Tao",
-    "content": "J'ai découvert l'étude du Tao par curiosité. J'ai apprécié la manière dont les différentes étapes de ma vie ont été abordées. L'échange était approfondi et très intéressant."
+    "location": "Burdeos, Francia",
+    "service": "Estudio del Tao",
+    "content": "Descubrí el estudio del Tao por curiosidad. Me gustó cómo se abordaron las diferentes etapas de mi vida. La conversación fue profunda y muy interesante."
   },
   {
     "id": "5",
     "author_name": "Céline P.",
-    "location": "Marseille, France",
-    "service": "Voyance mariage",
-    "content": "Mon fiancé et moi avions plusieurs désaccords concernant notre mariage. La consultation m'a aidée à identifier mes inquiétudes et à en parler plus sereinement avec lui."
+    "location": "Marsella, Francia",
+    "service": "Videncia sobre el matrimonio",
+    "content": "Mi prometido y yo teníamos varios desacuerdos sobre nuestra boda. La consulta me ayudó a identificar mis preocupaciones y a hablar con él con más calma."
   },
   {
     "id": "6",
     "author_name": "Amandine L.",
-    "location": "Toulouse, France",
+    "location": "Toulouse, Francia",
     "service": "Tarot",
-    "content": "C'était ma première expérience avec le tarot. Les explications étaient claires et j'ai pu poser toutes mes questions. J'en suis ressortie avec une vision plus structurée de ma situation."
+    "content": "Era mi primera experiencia con el tarot. Las explicaciones fueron claras y pude hacer todas mis preguntas. Salí con una visión más ordenada de mi situación."
   },
   {
     "id": "8",
     "author_name": "Laura T.",
-    "location": "Genève, Suisse",
-    "service": "Voyance générale",
-    "content": "J'ai apprécié l'écoute et le fait de pouvoir parler librement de mes préoccupations personnelles. Je n'ai pas eu l'impression d'être jugée ou pressée pendant la séance."
+    "location": "Ginebra, Suiza",
+    "service": "Videncia general",
+    "content": "Valoré que me escucharan y poder hablar con libertad sobre mis preocupaciones personales. Durante la sesión me sentí respetada y pude hablar a mi ritmo."
   },
   {
     "id": "9",
     "author_name": "Émilie F.",
-    "location": "Nantes, France",
-    "service": "Retour amoureux",
-    "content": "Après plusieurs mois sans nouvelles de mon ex, j'avais besoin de prendre du recul. La consultation m'a aidée à accepter que je ne pouvais pas contrôler ses décisions."
+    "location": "Nantes, Francia",
+    "service": "Reconciliación amorosa",
+    "content": "Tras varios meses sin noticias de mi expareja, necesitaba tomar distancia. La consulta me ayudó a aceptar que sus decisiones estaban fuera de mi control."
   },
   {
     "id": "10",
     "author_name": "David S.",
-    "location": "Lille, France",
-    "service": "Astrologie",
-    "content": "J'ai demandé une lecture de mon thème astrologique. Certaines interprétations m'ont amené à réfléchir à mes habitudes et à mes relations avec mon entourage."
+    "location": "Lille, Francia",
+    "service": "Astrología",
+    "content": "Pedí una lectura de mi carta astral. Algunas interpretaciones me llevaron a reflexionar sobre mis hábitos y mis relaciones con las personas de mi entorno."
   },
   {
     "id": "12",
     "author_name": "Mélanie C.",
-    "location": "Montpellier, France",
-    "service": "Tarot professionnel",
-    "content": "Je voulais changer de métier mais j'avais peur de me lancer. Les cartes ont été un support intéressant pour explorer mes motivations et mes hésitations."
+    "location": "Montpellier, Francia",
+    "service": "Tarot profesional",
+    "content": "Quería cambiar de profesión, pero me daba miedo dar el paso. Las cartas fueron un recurso interesante para explorar mis motivaciones y mis dudas."
   },
   {
     "id": "13",
     "author_name": "Jean-Pierre V.",
-    "location": "Nice, France",
-    "service": "Étude du Tao",
-    "content": "La consultation a pris en compte plusieurs aspects de ma vie. J'ai trouvé les interprétations intéressantes, même si je les considère comme des pistes de réflexion plutôt que des certitudes."
+    "location": "Niza, Francia",
+    "service": "Estudio del Tao",
+    "content": "La consulta tuvo en cuenta varios aspectos de mi vida. Las interpretaciones me parecieron interesantes y las considero puntos de partida para reflexionar, más que certezas."
   },
   {
     "id": "15",
     "author_name": "Caroline G.",
-    "location": "Strasbourg, France",
-    "service": "Tarot de Marseille",
-    "content": "J'ai aimé la façon dont chaque carte a été expliquée. La consultation était structurée, avec suffisamment de temps pour revenir sur les points que je ne comprenais pas."
+    "location": "Estrasburgo, Francia",
+    "service": "Tarot de Marsella",
+    "content": "Me gustó cómo se explicó cada carta. La consulta estaba bien estructurada y hubo tiempo para retomar los puntos que no entendía."
   },
   {
     "id": "16",
     "author_name": "Thomas E.",
-    "location": "Lausanne, Suisse",
-    "service": "Avenir financier",
-    "content": "J'étais stressé à l'idée de lancer une petite activité. La séance m'a permis de mettre des mots sur mes craintes. J'ai ensuite travaillé sur un budget concret avec mes propres outils."
+    "location": "Lausana, Suiza",
+    "service": "Futuro financiero",
+    "content": "Me estresaba la idea de poner en marcha un pequeño negocio. La sesión me permitió poner en palabras mis temores. Después preparé un presupuesto concreto con mis propias herramientas."
   },
   {
     "id": "18",
     "author_name": "Julie H.",
-    "location": "Rennes, France",
-    "service": "Compatibilité amoureuse",
-    "content": "Mon partenaire et moi avons des personnalités assez différentes. La lecture de compatibilité a été l'occasion de réfléchir à notre communication et à nos attentes respectives."
+    "location": "Rennes, Francia",
+    "service": "Compatibilidad amorosa",
+    "content": "Mi pareja y yo tenemos personalidades bastante distintas. La lectura de compatibilidad nos dio la oportunidad de reflexionar sobre nuestra comunicación y nuestras expectativas."
   },
   {
     "id": "19",
     "author_name": "Brigitte M.",
-    "location": "Liège, Belgique",
-    "service": "Voyance familiale",
-    "content": "J'avais des tensions avec certains membres de ma famille. La séance m'a permis d'aborder la situation sous un autre angle et de réfléchir à la manière de renouer le dialogue."
+    "location": "Lieja, Bélgica",
+    "service": "Videncia familiar",
+    "content": "Tenía tensiones con algunos miembros de mi familia. La sesión me permitió abordar la situación desde otra perspectiva y pensar en cómo retomar el diálogo."
   },
   {
     "id": "20",
     "author_name": "Alexandre P.",
-    "location": "Paris, France",
-    "service": "Tarot décisionnel",
-    "content": "Je devais choisir entre deux projets professionnels. La consultation n'a pas pris la décision à ma place, mais elle m'a aidé à mieux identifier les conséquences possibles de chaque choix."
+    "location": "París, Francia",
+    "service": "Tarot para tomar decisiones",
+    "content": "Tenía que elegir entre dos proyectos profesionales. La consulta me ayudó a identificar mejor las posibles consecuencias de cada opción y a tomar mi propia decisión."
   },
   {
     "id": "21",
     "author_name": "Vanessa D.",
-    "location": "Brest, France",
-    "service": "Avenir sentimental",
-    "content": "Après plusieurs déceptions, j'avais du mal à envisager une nouvelle relation. J'ai apprécié le ton bienveillant et les questions qui m'ont aidée à définir ce que je souhaitais."
+    "location": "Brest, Francia",
+    "service": "Futuro amoroso",
+    "content": "Después de varias decepciones, me costaba imaginar una nueva relación. Agradecí el trato amable y las preguntas que me ayudaron a definir lo que quería."
   },
   {
     "id": "23",
     "author_name": "Olivier B.",
-    "location": "Grenoble, France",
-    "service": "Voyance carrière",
-    "content": "Je me sentais bloqué dans mon évolution professionnelle. La consultation a été un moment de réflexion qui m'a poussé à revoir mes objectifs pour les prochains mois."
+    "location": "Grenoble, Francia",
+    "service": "Videncia profesional",
+    "content": "Sentía que mi carrera estaba estancada. La consulta fue un momento de reflexión que me animó a replantearme mis objetivos para los próximos meses."
   },
   {
     "id": "26",
     "author_name": "Valérie N.",
-    "location": "Tours, France",
-    "service": "Voyance mariage",
-    "content": "Je préparais mon mariage et je doutais de plusieurs choix importants. Cette consultation m'a aidée à distinguer mes propres envies des attentes de mon entourage."
+    "location": "Tours, Francia",
+    "service": "Videncia sobre el matrimonio",
+    "content": "Estaba preparando mi boda y tenía dudas sobre varias decisiones importantes. La consulta me ayudó a distinguir mis propios deseos de las expectativas de mi entorno."
   },
   {
     "id": "27",
     "author_name": "Hervé C.",
-    "location": "Rouen, France",
-    "service": "Astrologie et destinée",
-    "content": "Je ne connaissais pas grand-chose à l'astrologie. J'ai apprécié de découvrir les bases de mon thème et de comprendre comment les interprétations étaient construites."
+    "location": "Ruan, Francia",
+    "service": "Astrología y destino",
+    "content": "Sabía muy poco de astrología. Me gustó conocer los fundamentos de mi carta astral y entender cómo se elaboraban las interpretaciones."
   },
   {
     "id": "28",
     "author_name": "Lucie R.",
-    "location": "Angers, France",
-    "service": "Tarot général",
-    "content": "La réservation était simple et la consultation a commencé à l'heure. J'ai aimé pouvoir poser plusieurs questions et recevoir des explications détaillées."
+    "location": "Angers, Francia",
+    "service": "Tarot general",
+    "content": "Reservar fue sencillo y la consulta empezó a la hora prevista. Me gustó poder hacer varias preguntas y recibir explicaciones detalladas."
   },
   {
     "id": "29",
     "author_name": "Mireille S.",
-    "location": "Namur, Belgique",
-    "service": "Voyance sentimentale",
-    "content": "J'avais besoin d'échanger sur une relation qui me préoccupait. L'approche était douce et la séance m'a aidée à envisager plusieurs possibilités pour la suite."
+    "location": "Namur, Bélgica",
+    "service": "Videncia amorosa",
+    "content": "Necesitaba hablar sobre una relación que me preocupaba. El trato fue cercano y la sesión me ayudó a considerar varias posibilidades para seguir adelante."
   },
   {
     "id": "30",
     "author_name": "François L.",
-    "location": "Aix-en-Provence, France",
-    "service": "Avenir et projets",
-    "content": "Je souhaitais faire le point avant une nouvelle étape de vie. La séance m'a aidé à organiser mes réflexions et à mettre en évidence les questions qui restaient ouvertes."
+    "location": "Aix-en-Provence, Francia",
+    "service": "Futuro y proyectos",
+    "content": "Quería hacer balance antes de empezar una nueva etapa. La sesión me ayudó a ordenar mis ideas y a identificar las preguntas que seguían abiertas."
   }
 ];
 
 export const services = [
   {
     id: 'parentalite',
-    title: 'Voyance Bébé & Parentalité',
-    description: "Vous vous interrogez sur votre avenir familial ? Découvrez une consultation spirituelle consacrée au désir d'enfant, à la maternité, à la paternité et à votre chemin de couple vers la parentalité.\nÀ travers le tarot et la guidance intuitive, explorez vos interrogations et vos aspirations concernant l'arrivée d'un enfant dans votre vie.",
+    title: "Videncia sobre bebés y parentalidad",
+    description: "¿Te preguntas por tu futuro familiar? Descubre una consulta espiritual dedicada al deseo de tener un hijo, la maternidad, la paternidad y tu camino en pareja hacia la parentalidad.\nA través del tarot y la guía intuitiva, explora tus preguntas y aspiraciones sobre la llegada de un hijo a tu vida.",
   },
   {
     id: 'mediumnite',
-    title: 'Contact avec les défunts',
-    description: 'Consultations de médiumnité permettant aux utilisateurs d’explorer symboliquement les liens spirituels avec leurs proches disparus, dans un cadre respectueux et bienveillant.',
+    title: "Contacto con los difuntos",
+    description: "Consultas de mediumnidad para explorar simbólicamente los vínculos espirituales con seres queridos fallecidos, en un entorno respetuoso y acogedor.",
   },
   {
     id: 'amour',
-    title: 'Mariage et avenir amoureux',
-    description: 'Consultations sentimentales consacrées à l’amour, aux relations de couple, aux projets de mariage, à la compatibilité amoureuse et aux perspectives sentimentales.',
+    title: "Matrimonio y futuro amoroso",
+    description: "Consultas sentimentales dedicadas al amor, las relaciones de pareja, los planes de matrimonio, la compatibilidad amorosa y las perspectivas sentimentales.",
   },
   {
     id: 'carriere',
-    title: 'Avenir financier et professionnel',
-    description: 'Consultations de voyance portant sur les perspectives financières, les opportunités professionnelles, la carrière, les projets et les choix de vie.',
+    title: "Futuro financiero y profesional",
+    description: "Consultas de videncia sobre perspectivas financieras, oportunidades profesionales, carrera, proyectos y decisiones de vida.",
   },
   {
     id: 'tarot',
-    title: 'Lecture du tarot',
-    description: 'Séances de tirage et d’interprétation des cartes du tarot pour explorer les questions liées à l’amour, au travail, aux finances, aux décisions personnelles et aux perspectives d’avenir.',
+    title: "Lectura del tarot",
+    description: "Sesiones de tirada e interpretación del tarot para explorar cuestiones de amor, trabajo, finanzas, decisiones personales y perspectivas de futuro.",
   },
   {
     id: 'voyance',
-    title: 'Voyance Claire',
-    description: 'Découvrez votre avenir avec clarté grâce à nos voyants expérimentés.',
+    title: "Clarividencia",
+    description: "Descubre tu futuro con claridad gracias a nuestros videntes experimentados.",
   },
   {
     id: 'astrologie',
-    title: 'Astrologie',
-    description: "Explorez l'influence des astres sur votre vie quotidienne.",
+    title: "Astrología",
+    description: "Explora la influencia de los astros en tu vida diaria.",
   },
-  {"id": "pendule", "title": "Pendule divinatoire", "description": "Explorez une question précise à travers une séance de pendule et un échange intuitif."},
-  {"id": "ressenti-photo", "title": "Ressenti sur photo", "description": "Une lecture intuitive à partir de votre photo pour explorer vos ressentis et vos interrogations. Vous pourrez transmettre votre photo directement à la voyante après l’enregistrement de votre demande."},
-  {"id": "magnetisme", "title": "Magnétisme énergétique", "description": "Un accompagnement énergétique consacré à la détente et à votre ressenti de bien-être."},
-  {"id": "lithotherapie", "title": "Lithothérapie", "description": "Découvrez les pierres comme supports symboliques de détente, de méditation et d’intention personnelle."},
-  {"id": "eveil-spirituel", "title": "Éveil spirituel", "description": "Prenez un temps pour explorer votre cheminement intérieur, vos questions et vos expériences spirituelles."},
-  {"id": "travailleurs-lumiere", "title": "Travailleurs de lumière", "description": "Explorez votre sensibilité, vos valeurs et votre envie d’accompagner les autres dans votre parcours spirituel."},
-  {"id": "messages-guides", "title": "Messages des guides spirituels", "description": "Un échange intuitif autour des symboles, des ressentis et des messages que vous souhaitez explorer dans votre vie spirituelle."},
-  {"id": "nettoyage-energetique", "title": "Nettoyage énergétique", "description": "Un moment de recentrage pour renouveler vos intentions et retrouver une ambiance propice à la sérénité."},
-  {"id": "protection-spirituelle", "title": "Protection spirituelle", "description": "Explorez des pratiques symboliques de recentrage et des repères personnels pour cultiver votre sérénité."},
-  {"id": "chakras", "title": "Harmonisation des chakras", "description": "Une séance de relaxation et de visualisation autour des chakras pour explorer votre équilibre intérieur."},
-  {"id": "rituels-amour-abondance", "title": "Rituels d'amour et d'abondance", "description": "Des rituels symboliques pour poser vos intentions en amour et dans vos projets personnels."},
-  {"id": "numerologie", "title": "Numérologie et chemin de vie", "description": "Explorez la symbolique de vos nombres et de votre chemin de vie à partir de vos informations de naissance."},
-  {"id": "reves", "title": "Interprétation des rêves", "description": "Explorez les images, les émotions et les symboles de vos rêves à travers une lecture personnelle."},
-  {"id": "meditation", "title": "Bien-être et méditation", "description": "Un temps de pause et de méditation adapté à vos habitudes pour cultiver la détente et la présence à soi."},
-  {"id": "guidance-spirituelle", "title": "Guidance spirituelle", "description": "Un espace d’écoute et de réflexion pour éclairer votre cheminement spirituel et vos choix personnels."},
+  {"id": "pendule", "title": "Péndulo adivinatorio", "description": "Explora una pregunta concreta mediante una sesión con el péndulo y una conversación intuitiva."},
+  {"id": "ressenti-photo", "title": "Lectura intuitiva de una foto", "description": "Una lectura intuitiva a partir de tu foto para explorar tus sensaciones e inquietudes. Podrás enviar la foto directamente a la vidente después de registrar tu solicitud."},
+  {"id": "magnetisme", "title": "Magnetismo energético", "description": "Un acompañamiento energético centrado en la relajación y en tu sensación de bienestar."},
+  {"id": "lithotherapie", "title": "Litoterapia", "description": "Descubre las piedras como recursos simbólicos para la relajación, la meditación y la formulación de intenciones personales."},
+  {"id": "eveil-spirituel", "title": "Despertar espiritual", "description": "Tómate un momento para explorar tu camino interior, tus preguntas y tus experiencias espirituales."},
+  {"id": "travailleurs-lumiere", "title": "Trabajadores de la luz", "description": "Explora tu sensibilidad, tus valores y tu deseo de acompañar a otras personas en tu camino espiritual."},
+  {"id": "messages-guides", "title": "Mensajes de los guías espirituales", "description": "Una conversación intuitiva sobre los símbolos, las sensaciones y los mensajes que deseas explorar en tu vida espiritual."},
+  {"id": "nettoyage-energetique", "title": "Limpieza energética", "description": "Un momento para volver a centrarte, renovar tus intenciones y recuperar un ambiente propicio para la serenidad."},
+  {"id": "protection-spirituelle", "title": "Protección espiritual", "description": "Explora prácticas simbólicas para volver a centrarte y recursos personales para cultivar la serenidad."},
+  {"id": "chakras", "title": "Armonización de los chakras", "description": "Una sesión de relajación y visualización centrada en los chakras para explorar tu equilibrio interior."},
+  {"id": "rituels-amour-abondance", "title": "Rituales de amor y abundancia", "description": "Rituales simbólicos para definir tus intenciones en el amor y en tus proyectos personales."},
+  {"id": "numerologie", "title": "Numerología y camino de vida", "description": "Explora el simbolismo de tus números y de tu camino de vida a partir de tus datos de nacimiento."},
+  {"id": "reves", "title": "Interpretación de los sueños", "description": "Explora las imágenes, emociones y símbolos de tus sueños mediante una lectura personal."},
+  {"id": "meditation", "title": "Bienestar y meditación", "description": "Un momento de pausa y meditación adaptado a tus hábitos para cultivar la relajación y la conexión contigo."},
+  {"id": "guidance-spirituelle", "title": "Orientación espiritual", "description": "Un espacio de escucha y reflexión para ayudarte a comprender tu camino espiritual y tus decisiones personales."},
 ];

@@ -14,7 +14,7 @@ export interface ConsultationRecord {
 }
 export const defaultProfile: VoyantProfile = {
   name: 'Madame Luna',
-  description: 'Une seule voyante vous accompagne pour tous les services Consultation Orialune.',
+  description: 'Una sola vidente te acompaña en todos los servicios de Consultation Orialune.',
   email: 'natachboyer88@gmail.com',
   hours: '',
 };

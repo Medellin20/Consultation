@@ -15,7 +15,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState('');
   const refresh = useCallback(async () => {
     try { setProfile(await getProfile()); setError(''); }
-    catch { setError('Impossible de charger les coordonnées. Veuillez réessayer.'); }
+    catch { setError('No se pudieron cargar los datos de contacto. Inténtalo de nuevo.'); }
     finally { setLoading(false); }
   }, []);
   useEffect(() => { void refresh(); }, [refresh]);

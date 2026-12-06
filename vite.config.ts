@@ -23,7 +23,7 @@ export default defineConfig(({ mode }) => {
             let body = '';
             for await (const chunk of req) {
               body += String(chunk);
-              if (body.length > 16000) { res.writeHead(413); res.end('{"error":"Demande trop volumineuse."}'); return; }
+              if (body.length > 16000) { res.writeHead(413); res.end('{"error":"La solicitud supera el tamaño permitido."}'); return; }
             }
             const headers = new Headers();
             for (const [key, value] of Object.entries(req.headers)) if (value) headers.set(key, Array.isArray(value) ? value.join(', ') : value);
@@ -32,7 +32,7 @@ export default defineConfig(({ mode }) => {
             }), req.socket.remoteAddress);
             res.writeHead(response.status, Object.fromEntries(response.headers));
             res.end(await response.text());
-          } catch { res.writeHead(503, { 'Content-Type': 'application/json' }); res.end('{"error":"Service indisponible."}'); }
+          } catch { res.writeHead(503, { 'Content-Type': 'application/json' }); res.end('{"error":"El servicio no está disponible."}'); }
         });
       },
     }],

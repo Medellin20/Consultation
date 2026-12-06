@@ -44,7 +44,7 @@ test('enregistrement durable, accès privé, édition du profil et sessions', as
     assert.equal(records[0].serviceId, 'amour');
     assert.ok(records[0].createdAt);
     assert.equal(response.headers.get('cache-control'), 'no-store');
-    const profile = { ...defaultProfile, name: 'Voyante de test', phone: '+33123456789', whatsapp: '+33612345678', hours: 'Sur rendez-vous' };
+    const profile = { ...defaultProfile, name: 'Voyante de test', hours: 'Sur rendez-vous' };
     assert.equal((await handle(request('/admin/profile', 'PUT', profile, cookie, 'https://attacker.example'))).status, 403);
     assert.equal((await handle(request('/admin/profile', 'PUT', profile, cookie))).status, 200);
     assert.deepEqual(await (await handle(request('/profile'))).json(), profile);
@@ -141,16 +141,16 @@ test('tous les champs du profil persistent ; les saisies invalides ne les écras
     let handle = make();
     const login = await handle(request('/admin/login', 'POST', { password }));
     const cookie = login.headers.get('set-cookie')!.split(';')[0];
-    const profile = { name: 'Voyante de test', description: "Présentation avec accents et\nplusieurs lignes.", phone: '+33123456789', whatsapp: '+2290100000000', email: 'test@example.com', hours: 'Lundi : 9 h – 18 h' };
+    const profile = { name: 'Voyante de test', description: "Présentation avec accents et\nplusieurs lignes.", email: 'test@example.com', hours: 'Lundi : 9 h – 18 h' };
     assert.deepEqual(await (await handle(request('/admin/profile', 'PUT', profile, cookie))).json(), profile);
     handle = make();
     assert.equal((await handle(request('/admin/session', 'GET', undefined, cookie))).status, 200);
     assert.deepEqual(await (await handle(request('/profile'))).json(), profile);
-    for (const invalid of [{ name: ' ' }, { description: 'x'.repeat(1001) }, { phone: '0123456789' }, { whatsapp: 'invalide' }, { email: 'incorrect' }, { hours: 'x'.repeat(255) }]) {
+    for (const invalid of [{ name: ' ' }, { description: 'x'.repeat(1001) }, { email: 'incorrect' }, { hours: 'x'.repeat(255) }]) {
       assert.equal((await handle(request('/admin/profile', 'PUT', { ...profile, ...invalid }, cookie))).status, 400);
       assert.deepEqual(await (await handle(request('/profile'))).json(), profile);
     }
-    const cleared = { ...profile, description: '', phone: '', whatsapp: '', email: '', hours: '' };
+    const cleared = { ...profile, description: '', email: '', hours: '' };
     assert.equal((await handle(request('/admin/profile', 'PUT', cleared, cookie))).status, 200);
     assert.deepEqual(await (await make()(request('/profile'))).json(), cleared);
   } finally { await rm(directory, { recursive: true, force: true }); }
@@ -185,7 +185,7 @@ test('configuration admin absente ou invalide : diagnostic explicite sans ouvrir
         assert.equal(response.headers.get('set-cookie'), null);
         const { error } = await response.json();
         assert.match(error, /ORYALUNE_ADMIN_PASSWORD/);
-        if (password) assert.match(error, /12 et 256/);
+        if (password) assert.match(error, /12 y 256/);
       }
     }
   } finally { await rm(directory, { recursive: true, force: true }); }

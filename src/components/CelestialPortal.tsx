@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { brand } from '../brand';
-import { useLanguage } from '../contexts/LanguageContext';
 
 const stars = Array.from({ length: 42 }, (_, index) => ({
   x: ((index * 73 + 19) % 1000) / 10,
@@ -12,7 +11,6 @@ const stars = Array.from({ length: 42 }, (_, index) => ({
 }));
 
 export function CelestialPortal() {
-  const { t } = useLanguage();
   const portalRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -35,7 +33,7 @@ export function CelestialPortal() {
         ))}
       </div>
       <div className="portal-content">
-        <p className="portal-eyebrow"><Sparkles size={14} aria-hidden="true" />{t('Le Portail Céleste')}</p>
+        <p className="portal-eyebrow"><Sparkles size={14} aria-hidden="true" />El Portal Celeste</p>
         <div className="portal-art" aria-hidden="true">
           <div className="portal-halo" />
           <div className="portal-orbit portal-orbit-outer"><span /></div>
@@ -77,13 +75,13 @@ export function CelestialPortal() {
         <div className="portal-copy">
           <h1 id="portal-title" className="portal-title">{brand.name}</h1>
           <div className="portal-divider" aria-hidden="true"><span />✧<span /></div>
-          <p className="portal-description">{t('Une guidance spirituelle complète pour éclairer votre chemin')}</p>
+          <p className="portal-description">Una guía espiritual completa para iluminar tu camino</p>
           <Link to="/#services" className="portal-cta">
-            <span>{t('Découvrir nos consultations')}</span><ArrowUpRight size={18} aria-hidden="true" className="shrink-0 rtl:-scale-x-100" />
+            <span>Descubre nuestras consultas</span><ArrowUpRight size={18} aria-hidden="true" className="shrink-0 rtl:-scale-x-100" />
           </Link>
-          <Link to="/contact" className="portal-contact">{t('Consulter un voyant')}</Link>
+          <Link to="/contact" className="portal-contact">Consultar a un vidente</Link>
         </div>
-        <Link to="/#services" className="portal-scroll" aria-label={t('Nos Services')}><span aria-hidden="true" /><ArrowDown size={17} aria-hidden="true" /></Link>
+        <Link to="/#services" className="portal-scroll" aria-label={'Nuestros servicios'}><span aria-hidden="true" /><ArrowDown size={17} aria-hidden="true" /></Link>
       </div>
     </section>
   );

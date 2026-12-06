@@ -4,10 +4,8 @@ import { Link } from 'react-router-dom';
 import { Baby, Eye, Star, Sparkles, Moon, Heart, Briefcase, Feather, ArrowRight } from 'lucide-react';
 import { testimonials, services } from '../data';
 import { serviceImages } from '../service-images';
-import { useLanguage } from '../contexts/LanguageContext';
 
 export function Home() {
-  const { t } = useLanguage();
   const [showAllTestimonials, setShowAllTestimonials] = useState(false);
   const visibleTestimonials = showAllTestimonials ? testimonials : testimonials.slice(0, 3);
   const serviceIcons = [Baby, Feather, Heart, Briefcase, Star, Eye, Moon];
@@ -20,9 +18,9 @@ export function Home() {
         <div className="container mx-auto px-4">
           <div className="text-center mb-12 animate-fade-in-down">
             <Sparkles className="h-12 w-12 text-gold mx-auto mb-4 animate-float" />
-            <h2 id="services-title" className="font-serif text-4xl sm:text-5xl font-medium text-gold mb-4">{t('Nos Services')}</h2>
+            <h2 id="services-title" className="font-serif text-4xl sm:text-5xl font-medium text-gold mb-4">Nuestros servicios</h2>
             <p className="text-lavender text-lg">
-              {t('Une guidance spirituelle complète pour éclairer votre chemin')}
+              Una guía espiritual completa para iluminar tu camino
             </p>
           </div>
 
@@ -51,10 +49,10 @@ export function Home() {
                     <Icon className="h-5 w-5" />
                   </span>
                 </div>
-                <h3 className="text-xl font-bold text-gold mb-2">{t(service.title)}</h3>
-                <p className="text-lavender whitespace-pre-line leading-relaxed mb-6">{t(service.description)}</p>
+                <h3 className="text-xl font-bold text-gold mb-2">{service.title}</h3>
+                <p className="text-lavender whitespace-pre-line leading-relaxed mb-6">{service.description}</p>
                 <span className="mt-auto inline-flex items-center gap-2 text-gold font-semibold">
-                  {t('Consulter un voyant')}
+                  Consultar a un vidente
                   <ArrowRight aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />
                 </span>
               </Link>
@@ -68,13 +66,13 @@ export function Home() {
         <div className="container mx-auto px-4">
           <div className="text-center mb-12 animate-fade-in-down">
             <Star className="h-12 w-12 text-gold mx-auto mb-4 animate-float" />
-            <h2 className="font-serif text-4xl sm:text-5xl font-medium text-gold mb-4">{t('Témoignages')}</h2>
+            <h2 className="font-serif text-4xl sm:text-5xl font-medium text-gold mb-4">Testimonios</h2>
             <p className="text-lavender text-lg">
-              {t('Découvrez les expériences de nos clients satisfaits')}
+              Descubre las experiencias de nuestros clientes satisfechos
             </p>
           </div>
 
-          <div className="text-center mb-8"><Link to="/avis" className="inline-flex rounded-lg bg-orchid px-6 py-3 text-lavender font-semibold hover:bg-royal">{t('Laisser un avis')}</Link></div>
+          <div className="text-center mb-8"><Link to="/avis" className="inline-flex rounded-lg bg-orchid px-6 py-3 text-lavender font-semibold hover:bg-royal">Dejar una opinión</Link></div>
           <div id="testimonials-list" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {visibleTestimonials.map((testimonial, index) => (
                 <div
@@ -82,8 +80,8 @@ export function Home() {
                   className="bg-gradient-to-br from-royal/60 to-midnight/60 backdrop-blur-sm p-6 rounded-2xl border border-lavender/15 hover:border-gold/40 transition-all animate-fade-in-up"
                   style={{ animationDelay: `${Math.min(index, 2) * 0.1}s` }}
                 >
-                  <p className="text-gold text-sm mb-3">{t(testimonial.service)}</p>
-                  <blockquote className="text-lavender mb-4 italic">« {t(testimonial.content)} »</blockquote>
+                  <p className="text-gold text-sm mb-3">{testimonial.service}</p>
+                  <blockquote className="text-lavender mb-4 italic">« {testimonial.content} »</blockquote>
                   <p className="text-gold font-semibold">{testimonial.author_name}</p>
                   <p className="text-lavender text-sm mt-1">{testimonial.location}</p>
                 </div>
@@ -98,7 +96,7 @@ export function Home() {
                 onClick={() => setShowAllTestimonials(previous => !previous)}
                 className="inline-flex items-center gap-3 rounded-lg border border-gold/40 bg-royal/50 px-6 py-3 font-semibold text-gold transition-colors hover:bg-orchid/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
               >
-                {t(showAllTestimonials ? 'Voir moins de commentaires' : 'Voir tous les commentaires')}
+                {showAllTestimonials ? 'Ver menos comentarios' : 'Ver todos los comentarios'}
                 {!showAllTestimonials && <span className="rounded-full bg-gold/10 px-2 py-0.5 text-sm">+{testimonials.length - 3}</span>}
               </button>
             </div>
