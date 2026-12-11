@@ -1,3 +1,4 @@
+import { useLanguage } from '../contexts/LanguageContext';
 import { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -11,6 +12,7 @@ const stars = Array.from({ length: 42 }, (_, index) => ({
 }));
 
 export function CelestialPortal() {
+  const { t } = useLanguage();
   const portalRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -28,12 +30,12 @@ export function CelestialPortal() {
       <div className="portal-nebula" aria-hidden="true"><span /><span /><span /></div>
       <div className="portal-stars" aria-hidden="true">
         {stars.map((star, index) => (
-          <span key={index} className={index % 7 === 0 ? 'portal-star portal-star-cross' : 'portal-star'}
+          <span key={index} className={index % 7 === 0 ? t('portal-star portal-star-cross') : 'portal-star'}
             style={{ left: `${star.x}%`, top: `${star.y}%`, width: star.size, height: star.size, animationDelay: star.delay }} />
         ))}
       </div>
       <div className="portal-content">
-        <p className="portal-eyebrow"><Sparkles size={14} aria-hidden="true" />El Portal Celeste</p>
+        <p className="portal-eyebrow"><Sparkles size={14} aria-hidden="true" />{t("El Portal Celeste")}</p>
         <div className="portal-art" aria-hidden="true">
           <div className="portal-halo" />
           <div className="portal-orbit portal-orbit-outer"><span /></div>
@@ -75,13 +77,13 @@ export function CelestialPortal() {
         <div className="portal-copy">
           <h1 id="portal-title" className="portal-title">{brand.name}</h1>
           <div className="portal-divider" aria-hidden="true"><span />✧<span /></div>
-          <p className="portal-description">Una guía espiritual completa para iluminar tu camino</p>
+          <p className="portal-description">{t("Una guía espiritual completa para iluminar tu camino")}</p>
           <Link to="/#services" className="portal-cta">
-            <span>Descubre nuestras consultas</span><ArrowUpRight size={18} aria-hidden="true" className="shrink-0 rtl:-scale-x-100" />
+            <span>{t("Descubre nuestras consultas")}</span><ArrowUpRight size={18} aria-hidden="true" className="shrink-0 rtl:-scale-x-100" />
           </Link>
-          <Link to="/contact" className="portal-contact">Consultar a un vidente</Link>
+          <Link to="/contact" className="portal-contact">{t("Consultar a un vidente")}</Link>
         </div>
-        <Link to="/#services" className="portal-scroll" aria-label={'Nuestros servicios'}><span aria-hidden="true" /><ArrowDown size={17} aria-hidden="true" /></Link>
+        <Link to="/#services" className="portal-scroll" aria-label={t('Nuestros servicios')}><span aria-hidden="true" /><ArrowDown size={17} aria-hidden="true" /></Link>
       </div>
     </section>
   );

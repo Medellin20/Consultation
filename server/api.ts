@@ -1,3 +1,4 @@
+import { isLanguage } from '../src/languages';
 import { profileDescriptionInSpanish } from '../src/spanish';
 import { brand } from '../src/brand';
 import { bookingDurations, preferredSlot, defaultSchedule, scheduleSlots, overlaps, slotClaims, type BookingSchedule, type BookingSlot } from '../src/booking-data';
@@ -49,7 +50,7 @@ function validateConsultation(data: Record<string, unknown>): ConsultationRecord
     if (raw[question.id] !== undefined) answers[question.id] = requireText(raw[question.id], 500);
   }
   const language = requireText(data.language, 2, true);
-  if (!['fr','nl','en','es','it','de','pt','ar','pl'].includes(language)) throw new HttpError(400, 'Idioma no válido.');
+  if (!isLanguage(language)) throw new HttpError(400, 'Idioma no válido.');
   return { id, serviceId, language, answers, createdAt: new Date().toISOString() };
 }
 

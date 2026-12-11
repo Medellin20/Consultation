@@ -2,7 +2,7 @@ export const bookingDurations = [15, 30, 60] as const;
 export const bookingTimezone = 'Africa/Porto-Novo';
 export interface BookingSlot { start: string; duration: number }
 export interface BookingDay { date: string; slots: BookingSlot[] }
-export const formatBooking = (slot: BookingSlot) => `${new Date(slot.start).toLocaleString('es-ES', { timeZone: bookingTimezone, dateStyle: 'long', timeStyle: 'short' })} · ${slot.duration} min`;
+export const formatBooking = (slot: BookingSlot, locale = 'es-ES') => `${new Date(slot.start).toLocaleString(locale, { timeZone: bookingTimezone, dateStyle: 'long', timeStyle: 'short' })} · ${slot.duration} min`;
 
 export interface BookingSchedule { start: string; end: string; duration: number; enabled: boolean }
 export const defaultSchedule: BookingSchedule = { start: '09:00', end: '17:00', duration: 30, enabled: true };
