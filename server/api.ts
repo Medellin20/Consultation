@@ -146,7 +146,7 @@ export function createApi(store: Storage, options: { password: () => string | un
         const profile = await store.get<VoyantProfile>('profile') ?? defaultProfile;
         const normalizeBrand = (text: string) =>
           text.replace(/(?<![@.])\b(?:Consultation )?Or[iy]alune\b(?!@|\.\w)/gi, brand.name);
-        const legacyContactEmails = ['contacts@orialune.space', 'kartersteven215@gmail.com'];
+        const legacyContactEmails = ['contacts@orialune.space', 'kartersteven215@gmail.com', 'natachboyer88@gmail.com'];
         return json({
           ...profile,
           email: legacyContactEmails.includes(profile.email.trim().toLowerCase()) ? defaultProfile.email : profile.email,
